@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foodify - Sign Up</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* ── CSS VARIABLES ── */
+:root {
+    --primary:          #FC8019;
+    --primary-gradient: linear-gradient(135deg, #FC8019 0%, #FF6B35 100%);
+    --secondary:        #FF6B35;
+    --bg-color:         #F8F8F8;
+    --card-bg:          #FFFFFF;
+    --text-main:        #2D2D2D;
+    --text-muted:       #7E7E7E;
+    --border-radius:    16px;
+    --shadow-soft:      0 15px 35px rgba(0, 0, 0, 0.05);
+    --shadow-hover:     0 20px 40px rgba(252, 128, 25, 0.15);
+    --transition:       all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── RESET ── */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* ── NAVBAR ── */
+nav {
+    height: 80px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 80px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .03);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.02);
+    width: 100%;
+}
+
+.logo {
+    color: var(--primary);
+    font-size: 30px;
+    font-weight: 800;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+}
+
+.logo::before {
+    content: '\f2e7'; /* FontAwesome food icon */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 26px;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--text-main);
+    margin-left: 20px;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 30px;
+    transition: var(--transition);
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--primary);
+    background: rgba(252, 128, 25, 0.05);
+}
+
+/* ── MAIN CONTENT WRAPPER ── */
+.register-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+    flex-grow: 1;
+}
+
+/* ── REGISTER CARD ── */
+.register-card {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-soft);
+    width: 100%;
+    max-width: 500px;
+    padding: 40px;
+    border: 1px solid rgba(0, 0, 0, 0.02);
+    transition: var(--transition);
+}
+
+.register-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-4px);
+}
+
+/* ── CARD HEADER ── */
+.register-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.register-header .header-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(252, 128, 25, 0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.register-header .header-icon i {
+    font-size: 26px;
+    color: var(--primary);
+}
+
+.register-header h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 8px;
+}
+
+.register-header p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* ── FORM ELEMENTS ── */
+.form-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper i {
+    position: absolute;
+    left: 16px;
+    color: var(--text-muted);
+    font-size: 15px;
+    transition: var(--transition);
+    pointer-events: none;
+}
+
+.form-input {
+    width: 100%;
+    padding: 14px 16px 14px 48px;
+    border: 2px solid #EFEFEF;
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-main);
+    background: #FAFAFA;
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-input:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(252, 128, 25, 0.1);
+}
+
+/* Colour the icon orange when its paired input is focused */
+.form-input:focus ~ i {
+    color: var(--primary);
+}
+
+/* Select field — same padding as input */
+.form-input.select-input {
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    padding-right: 40px;
+}
+
+/* Custom chevron for the select */
+.select-chevron {
+    position: absolute;
+    right: 16px;
+    color: var(--text-muted);
+    font-size: 13px;
+    pointer-events: none;
+}
+
+/* Two-column grid for side-by-side fields */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* ── SUBMIT BUTTON ── */
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(252, 128, 25, 0.25);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(252, 128, 25, 0.35);
+}
+
+/* ── DIVIDER ── */
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 22px 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #EFEFEF;
+}
+
+.divider:not(:empty)::before { margin-right: 12px; }
+.divider:not(:empty)::after  { margin-left:  12px; }
+
+/* ── SIGN IN LINK ── */
+.signin-link {
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 20px;
+}
+
+.signin-link a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.signin-link a:hover {
+    color: var(--secondary);
+    text-decoration: underline;
+}
+
+/* ── TERMS NOTE ── */
+.terms-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 16px;
+    line-height: 1.6;
+}
+
+.terms-note a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.terms-note a:hover {
+    text-decoration: underline;
+}
+
+/* ── FOOTER ── */
+footer {
+    background: #1A1A1A;
+    color: white;
+    padding: 30px 24px;
+    text-align: center;
+    width: 100%;
+}
+
+footer p {
+    color: #7E7E7E;
+    font-size: 13px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+    nav {
+        padding: 0 20px;
+        height: 70px;
+    }
+
+    .logo { font-size: 24px; }
+    .logo::before { font-size: 20px; }
+
+    .nav-menu a {
+        margin-left: 10px;
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+
+    .register-card {
+        padding: 30px 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+    <!-- ── NAVBAR ── -->
+    <nav>
+        <a href="restaurant" class="logo">Foodify</a>
+        <div class="nav-menu">
+            <a href="restaurant">Home</a>
+            <a href="login.html">Sign In</a>
+            <a href="register.html" class="active">Sign Up</a>
+            <a href="cart.jsp">Cart</a>
+            <a href="#">Profile</a>
+        </div>
+    </nav>
+
+    <!-- ── MAIN CONTENT ── -->
+    <div class="register-container">
+        <div class="register-card">
+
+            <!-- Card Header -->
+            <div class="register-header">
+                <div class="header-icon">
+                    <i class="fa-solid fa-user-plus"></i>
+                </div>
+                <h2>Create Your Account</h2>
+                <p>Join Foodify and enjoy fast, delicious food delivery</p>
+            </div>
+
+            <!-- Registration Form -->
+            <form action="register" method="post">
+
+                <!-- Full Name -->
+                <div class="form-group">
+                    <label class="form-label" for="name">Full Name</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user"></i>
+                        <input
+                            class="form-input"
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            required>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input
+                            class="form-input"
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required>
+                    </div>
+                </div>
+
+                <!-- Password and Role side by side -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input
+                                class="form-input"
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Create a password"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="role">Role</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user-tag"></i>
+                            <select
+                                class="form-input select-input"
+                                id="role"
+                                name="role"
+                                required>
+                                <option value="">Select Role</option>
+                                <option value="Customer">Customer</option>
+                                <option value="Admin">Admin</option>
+                                <option value="Delivery Partner">Delivery Partner</option>
+                            </select>
+                            <i class="select-chevron fa-solid fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Address -->
+                <div class="form-group">
+                    <label class="form-label" for="address">Delivery Address</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <input
+                            class="form-input"
+                            type="text"
+                            id="address"
+                            name="address"
+                            placeholder="Enter your delivery address"
+                            required>
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="btn-submit">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Create Account
+                </button>
+
+            </form>
+
+            <div class="divider">or</div>
+
+            <!-- Sign In Link -->
+            <div class="signin-link">
+                Already have an account? <a href="login.html">Sign In</a>
+            </div>
+
+            <!-- Terms -->
+            <div class="terms-note">
+                By creating an account you agree to our
+                <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+        <p>&copy; 2026 Foodify. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
